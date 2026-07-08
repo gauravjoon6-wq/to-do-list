@@ -1,0 +1,184 @@
+*, *::before,*::after{
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    box-sizing: border-box;
+}
+
+
+.container{
+    width: 100%;
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(-45deg, #153677, #4e085f, #ff5945, #002765);
+    background-size: 400% 400%;
+    animation: gradientShift 12s ease infinite;
+}
+
+/* container ke peeche teen glowing blobs jo ghoomte-tairte rahenge */
+.container::before,
+.container::after{
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.55;
+    z-index: 0;
+}
+
+.container::before{
+    width: 420px;
+    height: 420px;
+    background: #ff5945;
+    top: -100px;
+    left: -100px;
+    animation: floatBlob1 14s ease-in-out infinite;
+}
+
+.container::after{
+    width: 380px;
+    height: 380px;
+    background: #4e085f;
+    bottom: -120px;
+    right: -80px;
+    animation: floatBlob2 16s ease-in-out infinite;
+}
+
+.todo-app{
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes floatBlob1 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(120px, 80px) scale(1.15); }
+    66% { transform: translate(60px, 160px) scale(0.9); }
+}
+
+@keyframes floatBlob2 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(-100px, -60px) scale(1.1); }
+    66% { transform: translate(-40px, -140px) scale(0.95); }
+}
+.todo-app{
+     width: 100%;
+     max-width: 540px;
+     background: #fff;
+     margin: 100px auto 20px;
+     padding: 40px 30px 70px;
+     border-radius: 10px;
+}
+.todo-app h2 {
+    color: #002765;
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+.row{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #edeef0;
+    border-radius: 30px;
+    padding-left: 20px;
+    margin-bottom: 25px;
+}
+
+input{
+flex: 1; 
+border: none;
+padding: 10px;
+font-size: 14px;
+background: transparent;
+
+}
+button{
+    border: none;
+    outline: none;
+    padding: 16px 50px;
+    background: #ff5945;
+    color:#fff;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 40px;
+}
+ul li{
+   list-style: none;
+   font-size: 17px;
+   /* right side me ab 2 icons (edit + delete) ke liye jagah badha di */
+   padding: 12px 90px 12px 50px;
+   user-select: none;
+   cursor: pointer; 
+   position: relative;
+}
+
+ul li::before{
+    content: '';
+    position: absolute;
+    height: 28px;
+    width:28px; 
+    border-radius: 50%;
+    background-image: url(unchecked.png);
+    background-size: cover;
+    background-position: center;
+    top: 12px;
+    left: 8px;   
+}
+ul li.checked{
+    color: #555;
+    text-decoration: line-through;
+}
+
+
+ul li.checked::before {
+  background-image: url(checked.png);
+}
+
+/* task ka text jo edit ke time contenteditable banega */
+ul li .task-text{
+    outline: none;
+    word-break: break-word;
+}
+
+ul li .task-text[contenteditable="true"]{
+    cursor: text;
+    text-decoration: none;
+    color: #000;
+    border-bottom: 1px dashed #ff5945;
+    padding-bottom: 2px;
+}
+
+/* edit aur delete dono icon ek jaisi position lete hai, bas right value alag */
+ul li .edit-btn,
+ul li .delete-btn{
+    position: absolute;
+    top: 5px;
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+    color: #555;
+    line-height: 40px;
+    text-align: center;
+    border-radius: 50%;
+}
+
+ul li .delete-btn{
+    right: 0;
+    font-size: 22px;
+}
+
+ul li .edit-btn{
+    right: 40px;
+}
+
+ul li .edit-btn:hover,
+ul li .delete-btn:hover{
+    background: #edeef0;
+}
